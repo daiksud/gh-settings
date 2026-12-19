@@ -50,7 +50,7 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: >-
-          bunx --bun --package @commitlint/cli@21.2.4 commitlint
+          bunx --bun --package @commitlint/cli@21.3.0 commitlint
           --default-config --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
 
       - name: Validate proposed squash message
@@ -59,4 +59,4 @@ jobs:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
           printf '%s\n\n%s\n' "$PR_TITLE" "$PR_BODY" |
-            bunx --bun --package @commitlint/cli@21.2.4 commitlint --default-config --verbose
+            bunx --bun --package @commitlint/cli@21.3.0 commitlint --default-config --verbose

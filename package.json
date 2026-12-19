@@ -2,9 +2,9 @@
   "private": true,
   "packageManager": "bun@1.4.4",
   "devDependencies": {
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
-    "rumdl": "0.3.5"
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "rumdl": "0.3.10"
   },
   "scripts": {
     "commitlint": "bun --bun ./node_modules/@commitlint/cli/cli.js",
