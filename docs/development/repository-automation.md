@@ -57,7 +57,7 @@ resource-specific behavior.
 | [`candidate.yml`](../../.github/workflows/candidate.yml) | Main CI and manual release share Linux screening, native builds and three inspections through a local reusable workflow |
 | [`settings-pr.yml`](../../.github/workflows/settings-pr.yml) | Opening, updating, reopening or retargeting a PR to main runs the `settings-pr` check on the proposed merge declaration |
 | [`settings-apply.yml`](../../.github/workflows/settings-apply.yml) | Manual dispatch from `main`; one Environment-bound direct apply job |
-| [`labeler.yml`](../../.github/workflows/labeler.yml) | On selected `pull_request_target` events, synchronize labels using trusted base rules without checking out PR code |
+| [`labeler.yml`](../../.github/workflows/labeler.yml) | On selected `pull_request` events, label same-repository PRs using the base commit's rules |
 | [`verify-public-action.yml`](../../.github/workflows/verify-public-action.yml) | Manually dispatch the [bounded candidate Topics check](#bounded-candidate-action-verification) against its dedicated repository |
 | [`approve-codex-review.yml`](../../.github/workflows/approve-codex-review.yml) | Codex summary updates or PR CI completion; approve completed reviews matching HEAD with thumbs-up |
 | [`release.yml`](../../.github/workflows/release.yml) | Explicit manual dispatch from `main`; source checks, native build, packaging, acceptance, publication, and verification run as distinct steps or jobs |
@@ -66,9 +66,10 @@ Release publication has no Issue-comment bridge. The owner starts [`release.yml`
 
 ### Pull request labels
 
-Labeler checks each changed path against [the rules](../../.github/labeler.yml)
-on the base branch. A PR that edits a guide, a workflow and `go.mod` gets all
-three labels.
+Labeler skips fork PRs because their workflow tokens are read-only.
+For branches in this repository, the job fetches [the rules](../../.github/labeler.yml)
+at the PR's base SHA without checking out PR code. Each path can match multiple
+rules. A PR that edits a guide, a workflow and `go.mod` gets all three labels.
 
 | Label | Matching changes |
 | --- | --- |
