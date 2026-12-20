@@ -4,7 +4,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "rumdl": "0.3.10"
+    "rumdl": "0.4.1"
   },
   "scripts": {
     "commitlint": "bun --bun ./node_modules/@commitlint/cli/cli.js",
