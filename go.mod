@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	github.com/cli/go-gh/v2 v2.17.1
 	go.yaml.in/yaml/v4 v4.0.0
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 )
 
 require (
